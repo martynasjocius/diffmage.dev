@@ -262,9 +262,11 @@ pre.code {
 .tab kbd { margin-right: 6px; color: var(--text); }
 .tab + p { margin: 0 0 20px; color: var(--muted); }
 
+.closing { display: flex; justify-content: center; padding: 64px 24px; }
+
 /* Footer */
 
-.footer { padding: 28px 0; }
+.footer { border-top: 1px solid var(--border); padding: 28px 0; }
 .footer-inner { text-align: center; }
 .footer p { margin: 0; font-size: 0.88rem; color: var(--faint); }
 
