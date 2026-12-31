@@ -268,11 +268,22 @@ pre.code {
 .footer-inner { text-align: center; }
 .footer p { margin: 0; font-size: 0.88rem; color: var(--faint); }
 
+/* Too narrow for 88 columns: the text shrinks until the code fits, and the explanations wrap. */
+@media (max-width: 830px) {
+  .term { width: auto; }
+  .term-body { padding: 14px 8px; font-size: min(13.5px, calc((100vw - 48px) / 36)); }  /* About 58 columns */
+  .pane { width: auto; }
+  .r.x { display: inline-block; width: 100%; padding-left: 15ch; text-indent: -15ch; white-space: pre-wrap; }
+  .r.x span { text-indent: 0; }
+}
+
 @media (max-width: 600px) {
+  .hero .wrap { padding: 0 14px; }
+  .st span:nth-of-type(3) { display: none; }  /* The branch, so the line fits */
+  .code-block pre.code { font-size: min(14px, calc((100vw - 90px) / 33)); }  /* The clone URL fits */
   .hero { padding-top: 56px; }
   .section { padding: 64px 0; }
   .lede { font-size: 1.1rem; }
-  .term-body { font-size: 12px; padding: 14px; }
   .nav nav a:not(.nav-gh) { display: none; }
   .code-block pre.code { padding-top: 46px; }  /* Room for Copy above the long clone URL. */
   code { white-space: normal; }
