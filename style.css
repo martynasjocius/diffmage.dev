@@ -186,7 +186,18 @@ h1 {
 /* Sections */
 
 .section { padding: 88px 0; }
-.section-alt { background: var(--bg-alt); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.section-alt { background: var(--bg-alt); }
+
+/* Between sections: squares as on the app's Map, thinning out downwards. A tile of 48, repeated from the centre. */
+.section, .closing { position: relative; }
+.section::before, .closing::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 36px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='576' height='36' fill='%23fff'%3E%3Cpath opacity='0.05' d='M3 3h6v6h-6zM15 3h6v6h-6zM27 3h6v6h-6zM39 3h6v6h-6zM51 3h6v6h-6zM63 3h6v6h-6zM87 3h6v6h-6zM111 3h6v6h-6zM123 3h6v6h-6zM135 3h6v6h-6zM147 3h6v6h-6zM183 3h6v6h-6zM195 3h6v6h-6zM207 3h6v6h-6zM219 3h6v6h-6zM243 3h6v6h-6zM291 3h6v6h-6zM303 3h6v6h-6zM327 3h6v6h-6zM363 3h6v6h-6zM387 3h6v6h-6zM447 3h6v6h-6zM471 3h6v6h-6zM483 3h6v6h-6zM507 3h6v6h-6zM531 3h6v6h-6zM567 3h6v6h-6zM27 15h6v6h-6zM39 15h6v6h-6zM63 15h6v6h-6zM75 15h6v6h-6zM183 15h6v6h-6zM207 15h6v6h-6zM219 15h6v6h-6zM231 15h6v6h-6zM243 15h6v6h-6zM255 15h6v6h-6zM279 15h6v6h-6zM291 15h6v6h-6zM303 15h6v6h-6zM339 15h6v6h-6zM351 15h6v6h-6zM363 15h6v6h-6zM387 15h6v6h-6zM411 15h6v6h-6zM423 15h6v6h-6zM471 15h6v6h-6zM507 15h6v6h-6zM15 27h6v6h-6zM39 27h6v6h-6zM159 27h6v6h-6zM171 27h6v6h-6zM411 27h6v6h-6zM507 27h6v6h-6z'/%3E%3Cpath opacity='0.08' d='M75 3h6v6h-6zM159 3h6v6h-6zM171 3h6v6h-6zM231 3h6v6h-6zM255 3h6v6h-6zM267 3h6v6h-6zM279 3h6v6h-6zM315 3h6v6h-6zM339 3h6v6h-6zM351 3h6v6h-6zM375 3h6v6h-6zM411 3h6v6h-6zM423 3h6v6h-6zM459 3h6v6h-6zM495 3h6v6h-6zM519 3h6v6h-6zM543 3h6v6h-6zM555 3h6v6h-6zM3 15h6v6h-6zM51 15h6v6h-6zM111 15h6v6h-6zM195 15h6v6h-6zM267 15h6v6h-6zM483 15h6v6h-6zM495 15h6v6h-6zM255 27h6v6h-6zM315 27h6v6h-6zM447 27h6v6h-6z'/%3E%3Cpath opacity='0.12' d='M99 3h6v6h-6zM399 3h6v6h-6zM435 3h6v6h-6zM87 15h6v6h-6zM135 15h6v6h-6zM435 15h6v6h-6zM423 27h6v6h-6z'/%3E%3C/svg%3E") 50% 0 repeat-x;
+  pointer-events: none;
+}
 
 h2 { font-size: clamp(1.7rem, 4vw, 2.3rem); line-height: 1.15; letter-spacing: -0.025em; margin: 0 0 12px; }
 h3 { font-size: 1.05rem; margin: 0 0 4px; }
@@ -262,7 +273,7 @@ pre.code {
 .tab kbd { margin-right: 6px; color: var(--text); }
 .tab + p { margin: 0 0 20px; color: var(--muted); }
 
-.closing { display: flex; justify-content: center; padding: 64px 24px; }
+.closing { display: flex; justify-content: center; padding: 88px 24px 64px; }
 
 /* Footer */
 
